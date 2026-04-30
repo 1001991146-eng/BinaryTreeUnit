@@ -3,172 +3,273 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>המדריך לעץ בינארי - מדעי המחשב</title>
+    <title>המדריך המלא לעץ בינארי - בגרות 271</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700&display=swap" rel="stylesheet">
     <style>
-        body {
-            font-family: 'Assistant', sans-serif;
-            background-color: #f8fafc;
-        }
-        .tab-content {
-            display: none;
-        }
-        .tab-content.active {
-            display: block;
-            animation: fadeIn 0.5s ease-out;
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+        body { font-family: 'Assistant', sans-serif; background-color: #f0f4f8; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeIn 0.4s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
         .ltr { direction: ltr; text-align: left; }
+        .tree-node { transition: all 0.3s ease; }
+        .node-highlight { background-color: #facc15 !important; color: #000 !important; transform: scale(1.2); z-index: 50; }
+        .recursion-step { border-right: 2px solid #cbd5e1; padding-right: 1rem; margin-bottom: 0.5rem; }
     </style>
 </head>
-<body class="p-4 md:p-8">
+<body class="p-2 md:p-6">
 
-    <div class="max-w-4xl mx-auto">
+    <div class="max-w-6xl mx-auto">
         <!-- Header -->
-        <header class="bg-gradient-to-l from-blue-600 to-indigo-700 text-white p-8 rounded-3xl shadow-lg mb-8 relative overflow-hidden">
+        <header class="bg-gradient-to-r from-indigo-600 via-blue-600 to-cyan-500 text-white p-6 md:p-10 rounded-3xl shadow-xl mb-6 relative overflow-hidden">
             <div class="relative z-10">
-                <div class="flex items-center gap-3 mb-2">
-                    <div class="bg-white/20 p-2 rounded-lg">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 14 3-3-3-3"/><path d="M11 31a4 4 0 0 0 4-4v-4a4 4 0 0 1 4-4h4"/><path d="M15 3a4 4 0 0 0-4 4v4a4 4 0 0 1-4 4H3"/></svg>
-                    </div>
-                    <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight">המדריך לעץ בינארי</h1>
-                </div>
-                <p class="text-blue-100 text-lg opacity-90">יחידת לימוד אינטראקטיבית לכיתה י"ב - שאלון 271</p>
+                <h1 class="text-3xl md:text-5xl font-black mb-2">עץ בינארי: המדריך המלא</h1>
+                <p class="text-blue-100 text-lg">סיכום יחידת לימוד - מבני נתונים (Java / C#)</p>
             </div>
-            <div class="absolute -top-10 -right-10 w-40 h-40 bg-white/10 rounded-full blur-3xl"></div>
-            <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-indigo-400/20 rounded-full blur-3xl"></div>
+            <div class="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
+                <svg width="100%" height="100%"><pattern id="pattern" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="20" cy="20" r="1" fill="white"/></pattern><rect width="100%" height="100%" fill="url(#pattern)"/></svg>
+            </div>
         </header>
 
-        <div class="flex flex-col md:flex-row gap-8">
-            <!-- Sidebar Navigation -->
-            <nav class="flex md:flex-col flex-wrap gap-2 md:w-64 shrink-0">
-                <button onclick="showTab('concepts')" id="btn-concepts" class="tab-btn flex items-center gap-3 px-4 py-3 rounded-xl font-bold transition-all text-sm md:text-base bg-blue-600 text-white shadow-md">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-                    מושגי יסוד
-                </button>
-                <button onclick="showTab('traversal')" id="btn-traversal" class="tab-btn flex items-center gap-3 px-4 py-3 rounded-xl font-bold transition-all text-sm md:text-base bg-white text-gray-600 hover:bg-blue-50">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"></polyline><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path></svg>
-                    סריקות
-                </button>
-                <button onclick="showTab('tracing')" id="btn-tracing" class="tab-btn flex items-center gap-3 px-4 py-3 rounded-xl font-bold transition-all text-sm md:text-base bg-white text-gray-600 hover:bg-blue-50">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                    מעקב
-                </button>
-                <button onclick="showTab('recursion')" id="btn-recursion" class="tab-btn flex items-center gap-3 px-4 py-3 rounded-xl font-bold transition-all text-sm md:text-base bg-white text-gray-600 hover:bg-blue-50">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-                    כתיבת רקורסיה
-                </button>
-                <button onclick="showTab('practice')" id="btn-practice" class="tab-btn flex items-center gap-3 px-4 py-3 rounded-xl font-bold transition-all text-sm md:text-base bg-white text-gray-600 hover:bg-blue-50">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-                    תרגול בגרות
-                </button>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Navigation Sidebar -->
+            <nav class="lg:col-span-3 flex flex-row lg:flex-col gap-2 overflow-x-auto pb-2 lg:pb-0">
+                <button onclick="showTab('intro')" id="btn-intro" class="tab-btn whitespace-nowrap flex items-center gap-2 px-5 py-3 rounded-2xl font-bold bg-indigo-600 text-white shadow-lg shrink-0">מושגים ויומיום</button>
+                <button onclick="showTab('traversal')" id="btn-traversal" class="tab-btn whitespace-nowrap flex items-center gap-2 px-5 py-3 rounded-2xl font-bold bg-white text-gray-700 hover:bg-indigo-50 transition-colors shrink-0">סריקות דינאמיות</button>
+                <button onclick="showTab('recursion-trace')" id="btn-recursion-trace" class="tab-btn whitespace-nowrap flex items-center gap-2 px-5 py-3 rounded-2xl font-bold bg-white text-gray-700 hover:bg-indigo-50 transition-colors shrink-0">מעקב רקורסיה</button>
+                <button onclick="showTab('templates')" id="btn-templates" class="tab-btn whitespace-nowrap flex items-center gap-2 px-5 py-3 rounded-2xl font-bold bg-white text-gray-700 hover:bg-indigo-50 transition-colors shrink-0">תבניות הזהב</button>
+                <button onclick="showTab('practice')" id="btn-practice" class="tab-btn whitespace-nowrap flex items-center gap-2 px-5 py-3 rounded-2xl font-bold bg-white text-gray-700 hover:bg-indigo-50 transition-colors shrink-0">תרגול בגרות</button>
             </nav>
 
-            <!-- Main Content Area -->
-            <main class="flex-1 bg-white p-6 md:p-10 rounded-3xl shadow-sm border border-gray-100">
+            <!-- Content -->
+            <main class="lg:col-span-9 bg-white p-6 md:p-8 rounded-3xl shadow-sm border border-gray-100 min-h-[600px]">
                 
-                <!-- Concepts Tab -->
-                <div id="concepts" class="tab-content active">
-                    <h2 class="text-2xl font-bold text-gray-800 mb-6">מה זה בכלל עץ בינארי?</h2>
-                    <p class="text-lg text-gray-600 leading-relaxed mb-6">עץ בינארי הוא מבנה נתונים היררכי שבו לכל צומת יכולים להיות לכל היותר 2 בנים: שמאלי וימני.</p>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div class="bg-white p-5 rounded-xl shadow-sm border-r-4 border-blue-500 border border-gray-100">
-                            <h3 class="text-xl font-bold text-blue-800 mb-2">צומת (Node)</h3>
-                            <p class="text-gray-700">היחידה הבסיסית בעץ. מכילה ערך והפניות לבנים.</p>
+                <!-- Intro & Real Life Tab -->
+                <div id="intro" class="tab-content active">
+                    <h2 class="text-3xl font-extrabold text-indigo-900 mb-6">עצים בינאריים בחיים האמיתיים</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+                        <div class="p-6 bg-blue-50 rounded-2xl border border-blue-100">
+                            <h3 class="font-bold text-blue-800 text-xl mb-2">1. אילן יוחסין (בינארי)</h3>
+                            <p class="text-gray-700">בגרסה הפשוטה - לכל אדם יש שני הורים ביולוגיים. העץ מתפצל אחורה בזמן לכל דור.</p>
                         </div>
-                        <div class="bg-white p-5 rounded-xl shadow-sm border-r-4 border-blue-500 border border-gray-100">
-                            <h3 class="text-xl font-bold text-blue-800 mb-2">שורש (Root)</h3>
-                            <p class="text-gray-700">הצומת העליון ביותר בעץ. ממנו הכל מתחיל.</p>
+                        <div class="p-6 bg-emerald-50 rounded-2xl border border-emerald-100">
+                            <h3 class="font-bold text-emerald-800 text-xl mb-2">2. עץ תיקיות (מחשב)</h3>
+                            <p class="text-gray-700">ניהול קבצים במחשב בנוי היררכית (שורש הדיסק, תקיות ותת-תקיות).</p>
                         </div>
-                        <div class="bg-white p-5 rounded-xl shadow-sm border-r-4 border-blue-500 border border-gray-100">
-                            <h3 class="text-xl font-bold text-blue-800 mb-2">עלה (Leaf)</h3>
-                            <p class="text-gray-700">צומת שאין לו בנים (השמאלי והימני הם null).</p>
+                        <div class="p-6 bg-purple-50 rounded-2xl border border-purple-100">
+                            <h3 class="font-bold text-purple-800 text-xl mb-2">3. עצי החלטה (AI)</h3>
+                            <p class="text-gray-700">אלגוריתמים שמחליטים החלטות על בסיס "כן/לא". האם יש חום? (כן/לא) &rarr; האם יש שיעול? (כן/לא).</p>
                         </div>
-                        <div class="bg-white p-5 rounded-xl shadow-sm border-r-4 border-blue-500 border border-gray-100">
-                            <h3 class="text-xl font-bold text-blue-800 mb-2">גובה (Height)</h3>
-                            <p class="text-gray-700">המרחק הכי ארוך מהשורש לעלה הכי רחוק.</p>
+                        <div class="p-6 bg-orange-50 rounded-2xl border border-orange-100">
+                            <h3 class="font-bold text-orange-800 text-xl mb-2">4. מונדיאל (טורניר נוקאאוט)</h3>
+                            <p class="text-gray-700">כל משחק בגמר הוא "שורש", המפסידים יוצאים והמנצחים ממשיכים (מבנה עץ הפוך).</p>
                         </div>
                     </div>
                 </div>
 
-                <!-- Traversal Tab -->
+                <!-- Traversal Visualizer Tab -->
                 <div id="traversal" class="tab-content">
-                    <h2 class="text-2xl font-bold text-gray-800 mb-4">סריקות - איך עוברים על העץ?</h2>
-                    <div class="bg-yellow-50 p-4 rounded-xl border border-yellow-200 mb-6">
-                        <h3 class="font-bold text-yellow-800 mb-1">טיפ זהב לבגרות:</h3>
-                        <p class="text-yellow-900 text-sm">השם של הסריקה קובע מתי נבקר ב**שורש**!</p>
+                    <h2 class="text-3xl font-extrabold text-indigo-900 mb-4">סימולטור סריקות דינאמי</h2>
+                    <p class="text-gray-600 mb-6">בחר סוג סריקה וראה איך המחשב "מטייל" בעץ:</p>
+                    
+                    <div class="flex flex-wrap gap-3 mb-8">
+                        <button onclick="startTraversal('pre')" class="bg-indigo-500 text-white px-4 py-2 rounded-lg hover:bg-indigo-600 transition">Pre-order (תחילית)</button>
+                        <button onclick="startTraversal('in')" class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition">In-order (תוכית)</button>
+                        <button onclick="startTraversal('post')" class="bg-purple-500 text-white px-4 py-2 rounded-lg hover:bg-purple-600 transition">Post-order (סופית)</button>
+                        <button onclick="startTraversal('level')" class="bg-emerald-500 text-white px-4 py-2 rounded-lg hover:bg-emerald-600 transition">Level-order (רוחב)</button>
                     </div>
-                    <div class="space-y-6">
-                        <div class="border-b pb-4">
-                            <h4 class="text-lg font-bold text-indigo-700">1. סריקה תחילית (Pre-order)</h4>
-                            <p class="text-sm mb-2">סדר: שורש &larr; שמאל &larr; ימין</p>
-                            <pre class="bg-gray-900 text-green-400 p-3 rounded-lg ltr text-xs">System.out.print(tree.getValue());
-preOrder(tree.getLeft());
-preOrder(tree.getRight());</pre>
-                        </div>
-                        <div class="border-b pb-4">
-                            <h4 class="text-lg font-bold text-indigo-700">2. סריקה תוכית (In-order)</h4>
-                            <p class="text-sm mb-2">סדר: שמאל &larr; שורש &larr; ימין</p>
-                            <pre class="bg-gray-900 text-green-400 p-3 rounded-lg ltr text-xs">inOrder(tree.getLeft());
-System.out.print(tree.getValue());
-inOrder(tree.getRight());</pre>
-                        </div>
-                    </div>
-                </div>
 
-                <!-- Tracing Tab -->
-                <div id="tracing" class="tab-content">
-                    <h2 class="text-2xl font-bold text-gray-800 mb-4">מעקב אחר פעולה</h2>
-                    <div class="bg-gray-50 p-6 rounded-2xl border border-gray-200 mb-4">
-                        <code class="text-blue-600 block mb-2 font-bold ltr">public static int mystery(BinNode&lt;Integer&gt; t)</code>
-                        <pre class="ltr text-sm text-gray-800 bg-white p-4 rounded-lg border">if (t == null) return 0;
-if (!t.hasLeft() && !t.hasRight()) return 1;
-return mystery(t.getLeft()) + mystery(t.getRight());</pre>
-                    </div>
-                    <div class="bg-indigo-50 p-4 rounded-xl border-r-4 border-indigo-500">
-                        <p class="font-bold">מה זה עושה?</p>
-                        <p class="text-sm text-indigo-900">הפעולה סופרת כמה צמתים בעץ הם **עלים**.</p>
-                    </div>
-                </div>
+                    <div class="relative flex justify-center py-12 bg-gray-50 rounded-3xl border-2 border-dashed border-gray-200 overflow-hidden">
+                        <!-- Simple Tree Visualization with SVG lines -->
+                        <svg class="absolute inset-0 w-full h-full pointer-events-none" id="tree-lines">
+                            <line x1="50%" y1="50" x2="25%" y2="120" stroke="#cbd5e1" stroke-width="2" />
+                            <line x1="50%" y1="50" x2="75%" y2="120" stroke="#cbd5e1" stroke-width="2" />
+                            <line x1="25%" y1="120" x2="15%" y2="190" stroke="#cbd5e1" stroke-width="2" />
+                            <line x1="25%" y1="120" x2="35%" y2="190" stroke="#cbd5e1" stroke-width="2" />
+                        </svg>
 
-                <!-- Recursion Tab -->
-                <div id="recursion" class="tab-content">
-                    <h2 class="text-2xl font-bold text-gray-800 mb-4">תבניות הזהב</h2>
-                    <div class="space-y-4">
-                        <div class="bg-blue-900 text-white p-5 rounded-2xl">
-                            <h4 class="font-bold border-b border-blue-700 pb-2 mb-2">תבנית מנייה / סכימה</h4>
-                            <pre class="ltr text-xs bg-black/20 p-3 rounded">if (t == null) return 0;
-if (condition) return 1 + count(L) + count(R);
-return count(L) + count(R);</pre>
-                        </div>
-                        <div class="bg-purple-900 text-white p-5 rounded-2xl">
-                            <h4 class="font-bold border-b border-purple-700 pb-2 mb-2">תבנית בוליאנית (האם כולם)</h4>
-                            <pre class="ltr text-xs bg-black/20 p-3 rounded">if (t == null) return true;
-if (!condition) return false;
-return func(L) && func(R);</pre>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Practice Tab -->
-                <div id="practice" class="tab-content">
-                    <h2 class="text-2xl font-bold text-gray-800 mb-6">בוחן פתע</h2>
-                    <div id="quiz-container" class="space-y-6">
-                        <div class="bg-gray-50 p-5 rounded-xl border">
-                            <p class="font-bold mb-4">באיזה מבנה נתונים נשתמש לסריקת רוחב?</p>
-                            <div class="grid gap-2">
-                                <button onclick="checkAnswer(this, false)" class="text-right p-3 border rounded-lg hover:bg-blue-50">מחסנית (Stack)</button>
-                                <button onclick="checkAnswer(this, true)" class="text-right p-3 border rounded-lg hover:bg-blue-50">תור (Queue)</button>
-                                <button onclick="checkAnswer(this, false)" class="text-right p-3 border rounded-lg hover:bg-blue-50">מערך דו ממדי</button>
+                        <div class="relative z-10 w-full text-center">
+                            <!-- Root -->
+                            <div id="node-10" class="tree-node inline-block w-12 h-12 rounded-full bg-white border-4 border-indigo-600 flex items-center justify-center font-bold text-lg mb-12 shadow-sm">10</div>
+                            
+                            <div class="flex justify-around w-full">
+                                <!-- Left Branch -->
+                                <div>
+                                    <div id="node-5" class="tree-node inline-block w-12 h-12 rounded-full bg-white border-4 border-blue-500 flex items-center justify-center font-bold text-lg mb-10 shadow-sm">5</div>
+                                    <div class="flex gap-8">
+                                        <div id="node-2" class="tree-node inline-block w-10 h-10 rounded-full bg-white border-4 border-blue-400 flex items-center justify-center font-bold shadow-sm">2</div>
+                                        <div id="node-8" class="tree-node inline-block w-10 h-10 rounded-full bg-white border-4 border-blue-400 flex items-center justify-center font-bold shadow-sm">8</div>
+                                    </div>
+                                </div>
+                                <!-- Right Branch -->
+                                <div>
+                                    <div id="node-15" class="tree-node inline-block w-12 h-12 rounded-full bg-white border-4 border-cyan-500 flex items-center justify-center font-bold shadow-sm">15</div>
+                                </div>
                             </div>
                         </div>
-                        <div id="quiz-result" class="hidden text-center p-6 bg-green-50 rounded-2xl border border-green-200">
-                            <h3 class="text-xl font-bold text-green-800">כל הכבוד!</h3>
-                            <p>ממשיכים לתרגל עד הבגרות!</p>
+                    </div>
+                    <div class="mt-6 p-4 bg-gray-900 rounded-xl">
+                        <p class="text-gray-400 text-sm mb-1">פלט הסריקה:</p>
+                        <div id="traversal-output" class="text-xl font-mono text-green-400 min-h-[1.5rem] tracking-widest ltr"></div>
+                    </div>
+                </div>
+
+                <!-- Recursion Trace Tab -->
+                <div id="recursion-trace" class="tab-content">
+                    <h2 class="text-3xl font-extrabold text-indigo-900 mb-4">מעקב רקורסיה ויזואלי</h2>
+                    <p class="text-gray-600 mb-6">איך "מחסנית הקריאות" נראית בזמן אמת עבור הפעולה `sum(root)`:</p>
+                    
+                    <div class="flex flex-col md:flex-row gap-6">
+                        <div class="flex-1 bg-gray-50 p-4 rounded-xl border ltr">
+                            <pre class="text-sm">
+public int Sum(BinNode&lt;int&gt; t) {
+  if (t == null) return 0; // תנאי עצירה
+  
+  int left = Sum(t.getLeft());
+  int right = Sum(t.getRight());
+  
+  return t.getValue() + left + right;
+}</pre>
+                        </div>
+                        <div class="flex-1 space-y-2">
+                            <div class="recursion-step bg-blue-50 text-blue-800 rounded p-2">1. קריאה: Sum(Node 10)</div>
+                            <div class="recursion-step bg-blue-100 text-blue-900 rounded p-2 ml-4">2. קריאה: Sum(Node 5)</div>
+                            <div class="recursion-step bg-blue-200 text-blue-950 rounded p-2 ml-8">3. קריאה: Sum(Node 2)</div>
+                            <div class="recursion-step bg-green-100 text-green-800 rounded p-2 ml-12">4. עצירה: null &rarr; 0</div>
+                            <div class="recursion-step bg-blue-100 text-blue-900 rounded p-2 ml-4 italic opacity-70">חזרה מ-5 עם ערך...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Templates Tab -->
+                <div id="templates" class="tab-content">
+                    <h2 class="text-3xl font-extrabold text-indigo-900 mb-6">כל תבניות הזהב לכתיבת פעולות</h2>
+                    <div class="space-y-6">
+                        <!-- Pattern 1 -->
+                        <div class="border rounded-2xl overflow-hidden">
+                            <div class="bg-indigo-600 text-white px-6 py-3 font-bold flex justify-between items-center">
+                                <span>תבנית 1: סריקה פשוטה (הדפסה/שינוי)</span>
+                                <span class="text-xs bg-indigo-500 px-2 py-1 rounded">void</span>
+                            </div>
+                            <div class="p-4 bg-gray-900 text-green-400 ltr text-sm">
+                                <pre>public static void travel(BinNode&lt;T&gt; t) {
+    if (t != null) {
+        // בצע פעולה על השורש (למשל הדפסה)
+        travel(t.getLeft());
+        travel(t.getRight());
+    }
+}</pre>
+                            </div>
+                        </div>
+
+                        <!-- Pattern 2 -->
+                        <div class="border rounded-2xl overflow-hidden">
+                            <div class="bg-emerald-600 text-white px-6 py-3 font-bold flex justify-between items-center">
+                                <span>תבנית 2: מנייה וצבירה (ספירה/סכום)</span>
+                                <span class="text-xs bg-emerald-500 px-2 py-1 rounded">int / double</span>
+                            </div>
+                            <div class="p-4 bg-gray-900 text-green-400 ltr text-sm">
+                                <pre>public static int countNodes(BinNode&lt;T&gt; t) {
+    if (t == null) return 0;
+    
+    int current = (condition) ? 1 : 0; // מנייה
+    // או: int current = t.getValue(); // צבירה
+    
+    return current + countNodes(t.getLeft()) + countNodes(t.getRight());
+}</pre>
+                            </div>
+                        </div>
+
+                        <!-- Pattern 3 -->
+                        <button onclick="togglePattern('pattern-bool')" class="w-full text-right flex justify-between items-center p-4 bg-blue-50 border border-blue-200 rounded-xl font-bold text-blue-800">
+                            תבנית 3: שאלות בוליאניות (האם קיים / האם לכולם)
+                            <span>+</span>
+                        </button>
+                        <div id="pattern-bool" class="hidden space-y-4">
+                            <div class="p-4 bg-white border-2 border-blue-200 rounded-xl">
+                                <p class="font-bold mb-2">האם לכולם (AND):</p>
+                                <pre class="ltr text-xs bg-gray-100 p-2 rounded">if (t == null) return true;
+if (!condition) return false;
+return func(L) && func(R);</pre>
+                            </div>
+                            <div class="p-4 bg-white border-2 border-blue-200 rounded-xl">
+                                <p class="font-bold mb-2">האם קיים לפחות אחד (OR):</p>
+                                <pre class="ltr text-xs bg-gray-100 p-2 rounded">if (t == null) return false;
+if (condition) return true;
+return func(L) || func(R);</pre>
+                            </div>
+                        </div>
+
+                        <!-- Pattern 4 -->
+                        <div class="border rounded-2xl overflow-hidden">
+                            <div class="bg-amber-600 text-white px-6 py-3 font-bold flex justify-between items-center">
+                                <span>תבנית 4: יצירת עץ חדש (Clone/Mirror)</span>
+                                <span class="text-xs bg-amber-500 px-2 py-1 rounded">BinNode</span>
+                            </div>
+                            <div class="p-4 bg-gray-900 text-green-400 ltr text-sm">
+                                <pre>public static BinNode&lt;T&gt; copy(BinNode&lt;T&gt; t) {
+    if (t == null) return null;
+    
+    BinNode&lt;T&gt; left = copy(t.getLeft());
+    BinNode&lt;T&gt; right = copy(t.getRight());
+    
+    return new BinNode&lt;T&gt;(left, t.getValue(), right);
+}</pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Practice Tab (Exam Questions) -->
+                <div id="practice" class="tab-content">
+                    <h2 class="text-3xl font-extrabold text-indigo-900 mb-6">תרגול שאלות פתוחות (סגנון בגרות)</h2>
+                    
+                    <div class="space-y-8">
+                        <!-- Question 1 -->
+                        <div class="bg-white border-2 border-gray-100 rounded-2xl p-6 shadow-sm">
+                            <div class="flex items-center gap-2 mb-4">
+                                <span class="bg-indigo-100 text-indigo-700 font-bold px-3 py-1 rounded-full text-sm">שאלה 1</span>
+                                <h3 class="font-bold text-xl">כתיבת פעולה: סכימת זוגיים</h3>
+                            </div>
+                            <p class="text-gray-700 mb-4">כתוב פעולה המקבלת עץ בינארי של מספרים שלמים ומחזירה את סכום כל המספרים הזוגיים בעץ.</p>
+                            <button onclick="toggleSolution('sol1')" class="text-indigo-600 font-bold text-sm underline">הצג פתרון אפשרי</button>
+                            <div id="sol1" class="hidden mt-4 bg-gray-50 p-4 rounded-xl ltr">
+                                <pre class="text-xs">public static int sumEvens(BinNode&lt;Integer&gt; t) {
+    if (t == null) return 0;
+    int val = (t.getValue() % 2 == 0) ? t.getValue() : 0;
+    return val + sumEvens(t.getLeft()) + sumEvens(t.getRight());
+}</pre>
+                            </div>
+                        </div>
+
+                        <!-- Question 2 -->
+                        <div class="bg-white border-2 border-gray-100 rounded-2xl p-6 shadow-sm">
+                            <div class="flex items-center gap-2 mb-4">
+                                <span class="bg-indigo-100 text-indigo-700 font-bold px-3 py-1 rounded-full text-sm">שאלה 2</span>
+                                <h3 class="font-bold text-xl">מעקב: מה הפלט?</h3>
+                            </div>
+                            <div class="flex gap-4 items-start">
+                                <div class="flex-1">
+                                    <p class="text-gray-700 mb-2 font-bold">נתונה הפעולה:</p>
+                                    <pre class="ltr bg-gray-100 p-2 rounded text-xs">void mystery(BinNode&lt;int&gt; t) {
+  if (t == null) return;
+  mystery(t.getLeft());
+  mystery(t.getRight());
+  if (t.getValue() > 10) 
+     Console.Write(t.getValue() + " ");
+}</pre>
+                                </div>
+                                <div class="w-32 p-2 border rounded bg-blue-50 text-center font-bold">
+                                    שורש: 12<br>
+                                    /   \<br>
+                                    8     15
+                                </div>
+                            </div>
+                            <button onclick="toggleSolution('sol2')" class="text-indigo-600 font-bold text-sm underline mt-4 block">הצג פלט</button>
+                            <div id="sol2" class="hidden mt-2 p-2 bg-green-50 text-green-800 font-mono">
+                                15 12
+                                <br><small>(הסבר: זו סריקת Post-order עם תנאי הדפסה)</small>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -176,40 +277,51 @@ return func(L) && func(R);</pre>
             </main>
         </div>
 
-        <!-- Footer -->
-        <footer class="mt-12 text-center text-gray-500 text-sm">
-            <p>© מורה למדעי המחשב - הכנה לבגרות תשפ"ה</p>
+        <footer class="mt-12 py-8 border-t border-gray-200 text-center text-gray-400 text-sm">
+            <p>פותח עבור תלמידי מדעי המחשב - בהצלחה בבגרות! 🚀</p>
         </footer>
     </div>
 
     <script>
         function showTab(tabId) {
-            // Hide all tabs
-            document.querySelectorAll('.tab-content').forEach(tab => {
-                tab.classList.remove('active');
-            });
-            // Show active tab
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
             document.getElementById(tabId).classList.add('active');
             
-            // Update button styles
             document.querySelectorAll('.tab-btn').forEach(btn => {
-                btn.classList.remove('bg-blue-600', 'text-white', 'shadow-md');
-                btn.classList.add('bg-white', 'text-gray-600');
+                btn.classList.remove('bg-indigo-600', 'text-white', 'shadow-lg');
+                btn.classList.add('bg-white', 'text-gray-700');
             });
-            const activeBtn = document.getElementById('btn-' + tabId);
-            activeBtn.classList.remove('bg-white', 'text-gray-600');
-            activeBtn.classList.add('bg-blue-600', 'text-white', 'shadow-md');
+            document.getElementById('btn-' + tabId).classList.remove('bg-white', 'text-gray-700');
+            document.getElementById('btn-' + tabId).classList.add('bg-indigo-600', 'text-white', 'shadow-lg');
         }
 
-        function checkAnswer(btn, isCorrect) {
-            const parent = btn.parentElement;
-            parent.querySelectorAll('button').forEach(b => b.disabled = true);
+        function toggleSolution(id) {
+            const el = document.getElementById(id);
+            el.classList.toggle('hidden');
+        }
+
+        function togglePattern(id) {
+            const el = document.getElementById(id);
+            el.classList.toggle('hidden');
+        }
+
+        async function startTraversal(type) {
+            const output = document.getElementById('traversal-output');
+            output.innerText = "";
+            document.querySelectorAll('.tree-node').forEach(n => n.classList.remove('node-highlight'));
             
-            if (isCorrect) {
-                btn.classList.add('bg-green-500', 'text-white', 'border-green-600');
-                document.getElementById('quiz-result').classList.remove('hidden');
-            } else {
-                btn.classList.add('bg-red-500', 'text-white', 'border-red-600');
+            let sequence = [];
+            if(type === 'pre') sequence = [10, 5, 2, 8, 15];
+            if(type === 'in') sequence = [2, 5, 8, 10, 15];
+            if(type === 'post') sequence = [2, 8, 5, 15, 10];
+            if(type === 'level') sequence = [10, 5, 15, 2, 8];
+
+            for (let val of sequence) {
+                const node = document.getElementById('node-' + val);
+                node.classList.add('node-highlight');
+                output.innerText += val + " ";
+                await new Promise(r => setTimeout(r, 800));
+                node.classList.remove('node-highlight');
             }
         }
     </script>
